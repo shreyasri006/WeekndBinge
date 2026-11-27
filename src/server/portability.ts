@@ -302,7 +302,7 @@ async function resolveImportedTitle(userId: string, e: ExportEntry): Promise<str
 }
 
 /**
- * Restore entries from Stub's own JSON. Retry-safe: entries are keyed by title, sessions and notes
+ * Restore entries from the app's own JSON. Retry-safe: entries are keyed by title, sessions and notes
  * by their original ids, progress by (episode, cycle). In merge mode existing notes are never
  * overwritten; overwrite mode replaces entry fields with the file's values.
  */

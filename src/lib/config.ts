@@ -1,5 +1,5 @@
 // Change the product name here. Everything user-facing reads from this file.
-export const APP_NAME = 'Stub';
+export const APP_NAME = 'WeekndBinge';
 export const APP_TAGLINE = 'Everything you watch, kept.';
 export const APP_DESCRIPTION =
   'A private journal for the films and series you watch: search, save, rate, write, and find them again.';

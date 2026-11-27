@@ -4,7 +4,7 @@
  * Everything it creates is sample data on demo titles.
  */
 const BASE = process.env.SEED_BASE_URL ?? 'http://localhost:3000';
-const EMAIL = process.env.SEED_EMAIL ?? 'demo@stub.local';
+const EMAIL = process.env.SEED_EMAIL ?? 'demo@weekndbinge.local';
 let cookie = '';
 
 async function call(path: string, method = 'GET', body?: unknown) {

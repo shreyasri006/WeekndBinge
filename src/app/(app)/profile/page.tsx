@@ -114,7 +114,7 @@ export default function ProfilePage() {
               <Download className="h-4 w-4" aria-hidden /> CSV
             </a>
           </Row>
-          <Row label="Import" hint="From a CSV (Letterboxd, IMDb, MyDramaList, spreadsheets) or a Stub JSON export">
+          <Row label="Import" hint="From a CSV (Letterboxd, IMDb, MyDramaList, spreadsheets) or a WeekndBinge JSON export">
             <Link className="btn-quiet !px-3" href="/import">
               <Upload className="h-4 w-4" aria-hidden /> Import
             </Link>

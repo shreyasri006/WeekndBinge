@@ -1,4 +1,4 @@
-# Stub
+# WeekndBinge
 
 A private home for everything you watch. Search films and series from anywhere, recognize the poster, save it, rate it, write about it, track episodes, and find it again later. It's a responsive web app you can install on your phone and laptop as a PWA, and your account syncs across devices.
 
@@ -15,7 +15,7 @@ npm install
 cp .env.example .env.local          # DATABASE_URL points at local Postgres by default
 npm run db:migrate:local            # schema + a small local stand-in for Supabase's auth schema
 npm run dev                         # http://localhost:3000
-npm run db:seed-demo                # optional, in a second terminal: fills demo@stub.local with sample data
+npm run db:seed-demo                # optional, in a second terminal: fills demo@weekndbinge.local with sample data
 ```
 
 With no Supabase or TMDB credentials, the app runs in **demo mode**, and the UI says so:

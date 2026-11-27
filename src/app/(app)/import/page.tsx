@@ -30,7 +30,7 @@ export default function ImportPage() {
           </button>
           <button className="card flex flex-col items-start gap-2 p-5 text-left hover:shadow-lift" onClick={() => setMode('json')}>
             <FileJson className="h-6 w-6 text-accent" aria-hidden />
-            <span className="font-display text-[19px] font-medium">A Stub JSON export</span>
+            <span className="font-display text-[19px] font-medium">A WeekndBinge JSON export</span>
             <span className="text-[14px] text-muted">Restore a full backup: notes, diary, episode progress, collections, and tags.</span>
           </button>
         </div>
@@ -55,7 +55,7 @@ function JsonImport({ onCancel }: { onCancel: () => void }) {
     setError(null);
     try {
       const data = JSON.parse(await f.text());
-      if (data.format !== 'stub-library' || !Array.isArray(data.entries)) throw new Error('This is not a Stub library export.');
+      if (data.format !== 'stub-library' || !Array.isArray(data.entries)) throw new Error('This is not a WeekndBinge library export.');
       setFile({ name: f.name, data });
     } catch (err) {
       setError((err as Error).message || 'Could not read that file.');

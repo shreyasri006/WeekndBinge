@@ -1,4 +1,4 @@
-/* Stub service worker.
+/* WeekndBinge service worker.
  * - App shell and build assets: cache-first (immutable, hashed filenames).
  * - Pages you've opened: network-first, cached copy offline. Scoped to the signed-in account and
  *   cleared on sign-out (the app posts CLEAR_PRIVATE and deletes these caches).

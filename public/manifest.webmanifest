@@ -1,6 +1,6 @@
 {
-  "name": "Stub — everything you watch",
-  "short_name": "Stub",
+  "name": "WeekndBinge",
+  "short_name": "WeekndBinge",
   "description": "A private journal for the films and series you watch.",
   "id": "/",
   "start_url": "/",
