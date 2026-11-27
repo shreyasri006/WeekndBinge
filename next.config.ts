@@ -9,7 +9,8 @@ const csp = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://image.tmdb.org",
   "font-src 'self' data:",
-  `connect-src 'self'${supabase ? ` ${supabase} ${supabase.replace('https://', 'wss://')}` : ''}${isDev ? ' ws:' : ''}`,
+  // The service worker fetches TMDB artwork to cache it, and worker fetches are governed by connect-src.
+  `connect-src 'self' https://image.tmdb.org${supabase ? ` ${supabase} ${supabase.replace('https://', 'wss://')}` : ''}${isDev ? ' ws:' : ''}`,
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",

@@ -5,7 +5,7 @@
  * - TMDB artwork: stale-while-revalidate, capped. Only artwork you've already seen is available offline.
  * - API calls are never cached here; the app keeps its own account-scoped offline copy in IndexedDB.
  */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const STATIC = `stub-static-${VERSION}`;
 const PAGES = 'stub-pages';
 const IMAGES = 'stub-images';
