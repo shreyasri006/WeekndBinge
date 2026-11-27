@@ -1,0 +1,219 @@
+@import '@fontsource-variable/newsreader/opsz.css';
+@import '@fontsource-variable/newsreader/opsz-italic.css';
+@import '@fontsource-variable/hanken-grotesk/index.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Tokens ─────────────────────────────────────────────────────────────
+   Cool screening-room paper, blue-black ink, and one accent: library-stamp violet. */
+:root {
+  --paper: 241 242 244;
+  --surface: 255 255 255;
+  --sunken: 232 234 238;
+  --ink: 27 29 38;
+  --muted: 93 97 112;
+  --faint: 140 145 160;
+  --line: 214 217 224;
+  --accent: 91 63 217;
+  --accent-ink: 255 255 255;
+  --accent-soft: 236 232 252;
+  --watching: 22 120 92;
+  --hold: 161 92 7;
+  --dropped: 160 60 60;
+  --danger: 185 40 40;
+  --shadow: 20 22 40;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --paper: 20 21 27;
+    --surface: 28 30 38;
+    --sunken: 16 17 22;
+    --ink: 236 237 242;
+    --muted: 163 167 181;
+    --faint: 118 122 138;
+    --line: 47 50 64;
+    --accent: 168 151 255;
+    --accent-ink: 20 21 27;
+    --accent-soft: 42 37 71;
+    --watching: 92 201 160;
+    --hold: 230 170 90;
+    --dropped: 236 128 128;
+    --danger: 255 120 120;
+    --shadow: 0 0 0;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --paper: 20 21 27;
+  --surface: 28 30 38;
+  --sunken: 16 17 22;
+  --ink: 236 237 242;
+  --muted: 163 167 181;
+  --faint: 118 122 138;
+  --line: 47 50 64;
+  --accent: 168 151 255;
+  --accent-ink: 20 21 27;
+  --accent-soft: 42 37 71;
+  --watching: 92 201 160;
+  --hold: 230 170 90;
+  --dropped: 236 128 128;
+  --danger: 255 120 120;
+  --shadow: 0 0 0;
+  color-scheme: dark;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: rgb(var(--paper));
+  color: rgb(var(--ink));
+  font-family: theme('fontFamily.sans');
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: rgb(var(--accent) / 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: theme('fontFamily.display');
+    font-optical-sizing: auto;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  /* Ticket perforation: a dotted tear line with half-circle notches cut from both edges. */
+  .perf {
+    position: relative;
+    height: 1px;
+    background-image: linear-gradient(to right, rgb(var(--line)) 50%, transparent 0);
+    background-size: 7px 1px;
+    background-repeat: repeat-x;
+  }
+  .perf::before,
+  .perf::after {
+    content: '';
+    position: absolute;
+    top: -7px;
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    background: rgb(var(--paper));
+  }
+  .perf::before { left: -7px; }
+  .perf::after { right: -7px; }
+  .perf-on-surface::before,
+  .perf-on-surface::after {
+    background: rgb(var(--paper));
+  }
+
+  .btn {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-accent text-accent-ink hover:bg-accent/90;
+  }
+  .btn-quiet {
+    @apply btn border border-line bg-surface text-ink hover:border-ink/30;
+  }
+  .btn-ghost {
+    @apply btn text-ink hover:bg-sunken;
+  }
+  .btn-danger {
+    @apply btn bg-danger text-white hover:bg-danger/90;
+  }
+  .icon-btn {
+    @apply inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:bg-sunken hover:text-ink;
+  }
+  .chip {
+    @apply inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-line bg-surface px-3 text-[13px] font-medium text-ink transition-colors hover:border-ink/30;
+  }
+  .chip[aria-pressed='true'],
+  .chip[data-active='true'] {
+    @apply border-accent bg-accent-soft text-accent;
+  }
+  .field {
+    @apply w-full rounded-stub border border-line bg-surface px-3 py-2.5 text-[15px] text-ink placeholder:text-faint focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25;
+  }
+  .label {
+    @apply mb-1.5 block text-[13px] font-semibold text-muted;
+  }
+  .card {
+    @apply rounded-stub border border-line bg-surface;
+  }
+  .skeleton {
+    @apply animate-pulse rounded bg-sunken;
+  }
+  .section-title {
+    @apply font-display text-[22px] font-medium leading-tight tracking-[-0.01em] text-ink;
+  }
+}
+
+/* Dialog motion — answers the user's action, nothing more. */
+@keyframes stub-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes stub-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes stub-sheet { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes stub-stamp {
+  0% { opacity: 0; transform: rotate(-14deg) scale(1.6); }
+  60% { opacity: 1; transform: rotate(-14deg) scale(0.94); }
+  100% { opacity: 1; transform: rotate(-14deg) scale(1); }
+}
+.anim-in { animation: stub-in 180ms cubic-bezier(.2,.8,.2,1); }
+.anim-fade { animation: stub-fade 150ms ease-out; }
+.anim-sheet { animation: stub-sheet 220ms cubic-bezier(.2,.8,.2,1); }
+.anim-stamp { animation: stub-stamp 380ms cubic-bezier(.2,.8,.2,1) both; }
+
+.scrollbar-none { scrollbar-width: none; }
+.scrollbar-none::-webkit-scrollbar { display: none; }
+
+.pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+
+input[type='search']::-webkit-search-cancel-button,
+input[type='search']::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Generated poster art scales its type with the poster, not the page. */
+.poster-art {
+  container-type: inline-size;
+}
+.poster-art-title {
+  font-size: clamp(10px, 12.5cqw, 24px);
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
